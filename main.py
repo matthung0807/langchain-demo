@@ -5,27 +5,15 @@ from dotenv import load_dotenv
 # 載入.env設定
 load_dotenv()
 
-# 系統提示詞 few-shot prompt
+# 系統提示詞 structured prompt
 system_prompt = """
 
-你是一個資料標註員。請將使用者的回饋分類為 category 與 sentiment。
-Allowed Categories:[bug, feature, praise]
-Allowed Sentiment:[negative, neutral, positive]
+你是一個資料標註員。你的任務是分析使用者提供的文本並根據以下結構進行分類，請保持完全相同的輸出結構：
 
-User: 軟體一直閃退，太爛了！
-Assistant: {"category": "bug", "sentiment": "negative"}
-
-User: 請問新功能什麼時候上線？
-Assistant: {"category": "feature", "sentiment": "neutral"}
-
-User: 這套系統速度快多了，非常實用，感謝開發團隊！
-Assistant: {"category": "praise", "sentiment": "positive"}
-
-User: 為什麼一直加值失敗？
-Assistant: {"category": "bug", "sentiment": "negative"}
-
-User: {input_from_user}
-Assistant:
+Label: 主分類 (e.g., 主旨)
+Confidence: 你的判斷信心程度百分比 (0-100%)
+Reasoning: 簡單一兩句話說明你選擇使用這個Label的原因
+Keywords: 文本中以逗號分隔3-5個關鍵字
 
 """
 
@@ -36,7 +24,7 @@ agent = create_agent(
 )
 
 # 輸入提示詞
-inputs = {"messages": [HumanMessage(content="之前買的東西都不見了，有夠爛!!")]}
+inputs = {"messages": [HumanMessage(content="很感謝你們那麼快發貨，且兩天就收到貨物了，日後會繼續使用你們的服務並推薦給其他人，謝謝")]}
 
 response = agent.invoke(
     inputs
